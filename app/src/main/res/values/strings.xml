@@ -1,0 +1,11 @@
+<resources>
+    <string name="app_name">Luxe Void Widgets</string>
+    <string name="widget_name_battery">Battery Status</string>
+    <string name="widget_name_moon">Moon Phase</string>
+    <string name="widget_name_music">Music Player</string>
+    <string name="widget_name_sun">Sunrise &amp; Sunset</string>
+    <string name="widget_name_clock">Chronos Clock</string>
+    <string name="widget_name_weather">Weather Widget</string>
+    <string name="widget_name_stats">Stats Widget</string>
+    <string name="widget_name_chronos">Chronos Widget</string>
+</resources>

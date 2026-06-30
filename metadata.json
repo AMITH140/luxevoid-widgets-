@@ -1,0 +1,6 @@
+{
+  "name": "Luxe Void Widgets",
+  "description": "Premium glass-morphic widget pack and ecosystem.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

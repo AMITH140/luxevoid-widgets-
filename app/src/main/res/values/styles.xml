@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <style name="WidgetTypography">
+        <item name="android:fontFamily">@font/orbitron</item>
+    </style>
+</resources>

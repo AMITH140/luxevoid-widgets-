@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/widget_root"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@drawable/widget_glass_background"
+    android:orientation="horizontal"
+    android:padding="24dp"
+    android:baselineAligned="false">
+    <RelativeLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent">
+        <ProgressBar android:id="@+id/batteryProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="140dp" android:layout_height="140dp" android:layout_centerInParent="true" android:progressDrawable="@drawable/circular_progress" android:max="100" android:progress="82" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_centerInParent="true" android:orientation="vertical" android:gravity="center">
+            <TextView android:id="@+id/batteryLevelSmall" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="82%" android:textColor="#FFFFFF"  android:fontFamily="@font/orbitron" android:gravity="center" android:autoSizeTextType="uniform" android:autoSizeMaxTextSize="40sp" android:autoSizeMinTextSize="6sp"     />
+            <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="BATTERY" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:letterSpacing="0.2" android:layout_marginTop="4dp" android:gravity="center" android:autoSizeTextType="uniform" android:textSize="10sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="6sp"     />
+        </LinearLayout>
+    </RelativeLayout>
+    <FrameLayout android:layout_width="1dp" android:layout_height="match_parent" android:background="#40FFFFFF" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" />
+    <LinearLayout android:layout_width="0dp" android:layout_weight="1.5" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical">
+        <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="BATTERY STATUS" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:letterSpacing="0.2" android:autoSizeTextType="uniform" android:textSize="10sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="6sp"     />
+        <TextView android:id="@+id/batteryLevelLarge" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:text="82%" android:textColor="#FFFFFF"  android:fontFamily="@font/orbitron" android:gravity="center_vertical" android:autoSizeTextType="uniform" android:textSize="36sp" android:autoSizeMaxTextSize="56sp" android:autoSizeMinTextSize="10sp"     />
+        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="#40FFFFFF" android:layout_marginTop="8dp" android:layout_marginBottom="8dp" />
+        <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical">
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_bolt" android:tint="#FFFFFF" android:layout_marginEnd="12dp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1">
+                <TextView android:id="@+id/batteryStatus" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="CHARGING" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textColor="#FFFFFF" android:textSize="12sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeMaxTextSize="12sp" android:letterSpacing="0.2"/>
+                <TextView android:id="@+id/batteryPower" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AC POWER" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textColor="#FFFFFF" android:textSize="12sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeMaxTextSize="12sp" android:letterSpacing="0.2" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+            <FrameLayout android:layout_width="1dp" android:layout_height="32dp" android:background="#40FFFFFF" android:layout_marginLeft="12dp" android:layout_marginRight="12dp"/>
+            <ImageView android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_time" android:tint="#FFFFFF" android:layout_marginEnd="12dp"/>
+            <LinearLayout android:layout_width="0dp" android:layout_height="wrap_content" android:orientation="vertical" android:layout_weight="1">
+                <TextView android:layout_width="match_parent" android:layout_height="wrap_content" android:text="TIME LEFT" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textColor="#FFFFFF" android:textSize="12sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeMaxTextSize="12sp" android:letterSpacing="0.2"/>
+                <TextView android:id="@+id/batteryTime" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="2H 15M" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textColor="#FFFFFF" android:textSize="12sp" android:autoSizeTextType="uniform" android:autoSizeMinTextSize="6sp" android:autoSizeMaxTextSize="12sp" android:letterSpacing="0.2" android:layout_marginTop="4dp"/>
+            </LinearLayout>
+        </LinearLayout>
+    </LinearLayout>
+</LinearLayout>
