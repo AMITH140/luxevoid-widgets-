@@ -8,8 +8,7 @@
     
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
         <ImageView android:id="@+id/moonImage" android:layout_width="64dp" android:layout_height="64dp" android:src="@drawable/ic_moon" android:tint="#FFFFFF"/>
-        <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/moonPhase" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="WAXING CRESCENT" android:textColor="#FFFFFF"  android:textSize="14sp" android:layout_marginTop="12dp" android:letterSpacing="0.1"/>
-        <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/moonIllumination" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ILLUMINATION 34%" android:textColor="#80FFFFFF"  android:textSize="10sp" android:layout_marginTop="4dp" android:letterSpacing="0.2"/>
+        <TextView android:id="@+id/moonPhase" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="WAXING CRESCENT" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="14sp" android:layout_marginTop="12dp" android:letterSpacing="0.1"/>
+        <TextView android:id="@+id/moonIllumination" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="ILLUMINATION 34%" android:textColor="#80FFFFFF" android:fontFamily="@font/orbitron" android:textSize="10sp" android:layout_marginTop="4dp" android:letterSpacing="0.2"/>
     </LinearLayout>
 </RelativeLayout>
-

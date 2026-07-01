@@ -7,19 +7,18 @@
     android:padding="16dp">
     
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical">
-        <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/static_text_8" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SYSTEM STATS" android:textColor="#FFFFFF"  android:textSize="12sp" android:letterSpacing="0.2" android:layout_marginBottom="16dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SYSTEM STATS" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="12sp" android:letterSpacing="0.2" android:layout_marginBottom="16dp"/>
         
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-            <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/static_text_9" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="STORAGE" android:textColor="#80FFFFFF"  android:textSize="10sp" android:letterSpacing="0.2"/>
-            <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/storageStats" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="64GB / 128GB" android:textColor="#FFFFFF"  android:textSize="12sp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="STORAGE" android:textColor="#80FFFFFF" android:fontFamily="@font/orbitron" android:textSize="10sp" android:letterSpacing="0.2"/>
+            <TextView android:id="@+id/storageStats" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="64GB / 128GB" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="12sp"/>
         </LinearLayout>
         <ProgressBar android:id="@+id/storageProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:progressDrawable="@drawable/music_progress" android:max="100" android:progress="50" android:layout_marginBottom="16dp"/>
 
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center_vertical" android:layout_marginBottom="12dp">
-            <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/static_text_10" android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="MEMORY" android:textColor="#80FFFFFF"  android:textSize="10sp" android:letterSpacing="0.2"/>
-            <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/ramStats" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4.2GB / 8.0GB" android:textColor="#FFFFFF"  android:textSize="12sp"/>
+            <TextView android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:text="MEMORY" android:textColor="#80FFFFFF" android:fontFamily="@font/orbitron" android:textSize="10sp" android:letterSpacing="0.2"/>
+            <TextView android:id="@+id/ramStats" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="4.2GB / 8.0GB" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="12sp"/>
         </LinearLayout>
         <ProgressBar android:id="@+id/ramProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:progressDrawable="@drawable/music_progress" android:max="100" android:progress="52"/>
     </LinearLayout>
 </RelativeLayout>
-

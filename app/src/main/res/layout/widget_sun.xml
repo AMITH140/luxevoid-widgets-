@@ -7,18 +7,17 @@
     android:padding="16dp">
     
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-        <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/static_text_11" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SUNRISE &amp; SUNSET" android:textColor="#FFFFFF"  android:textSize="12sp" android:letterSpacing="0.2" android:layout_marginBottom="16dp"/>
+        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SUNRISE &amp; SUNSET" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="12sp" android:letterSpacing="0.2" android:layout_marginBottom="16dp"/>
         <LinearLayout android:layout_width="match_parent" android:layout_height="wrap_content" android:orientation="horizontal" android:gravity="center">
             <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-                <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/static_text_12" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SUNRISE" android:textColor="#80FFFFFF"  android:textSize="10sp" android:letterSpacing="0.2"/>
-                <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/sunriseTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="06:24 AM" android:textColor="#FFFFFF"  android:textSize="16sp" android:layout_marginTop="4dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SUNRISE" android:textColor="#80FFFFFF" android:fontFamily="@font/orbitron" android:textSize="10sp" android:letterSpacing="0.2"/>
+                <TextView android:id="@+id/sunriseTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="06:24 AM" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="16sp" android:layout_marginTop="4dp"/>
             </LinearLayout>
             <FrameLayout android:layout_width="1dp" android:layout_height="32dp" android:background="#40FFFFFF" android:layout_marginLeft="16dp" android:layout_marginRight="16dp"/>
             <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="wrap_content" android:orientation="vertical" android:gravity="center">
-                <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/static_text_13" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SUNSET" android:textColor="#80FFFFFF"  android:textSize="10sp" android:letterSpacing="0.2"/>
-                <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/sunsetTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="07:42 PM" android:textColor="#FFFFFF"  android:textSize="16sp" android:layout_marginTop="4dp"/>
+                <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="SUNSET" android:textColor="#80FFFFFF" android:fontFamily="@font/orbitron" android:textSize="10sp" android:letterSpacing="0.2"/>
+                <TextView android:id="@+id/sunsetTime" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="07:42 PM" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="16sp" android:layout_marginTop="4dp"/>
             </LinearLayout>
         </LinearLayout>
     </LinearLayout>
 </RelativeLayout>
-
