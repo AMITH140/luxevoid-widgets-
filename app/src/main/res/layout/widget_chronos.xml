@@ -7,7 +7,7 @@
     android:padding="16dp">
     
     <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-        <TextClock android:id="@+id/chronosClock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="hh:mm:ss" android:format24Hour="HH:mm:ss" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="56sp" android:layout_marginBottom="8dp"/>
+        <TextClock android:id="@+id/chronosClock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="hh:mm:ss" android:format24Hour="HH:mm:ss" android:textColor="#FFFFFF"  android:textSize="56sp" android:layout_marginBottom="8dp"/>
         
         <LinearLayout
             android:layout_width="wrap_content"
@@ -15,14 +15,14 @@
             android:orientation="horizontal"
             android:gravity="center_vertical">
             
-            <TextClock android:id="@+id/chronosDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE, MMM dd" android:format24Hour="EEEE, MMM dd" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="18sp" android:letterSpacing="0.1"/>
+            <TextClock android:id="@+id/chronosDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE, MMM dd" android:format24Hour="EEEE, MMM dd" android:textColor="#FFFFFF"  android:textSize="18sp" android:letterSpacing="0.1"/>
             
-            <TextView
+            <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/static_text_4"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text=" • "
                 android:textColor="#80FFFFFF"
-                android:textSize="18sp" android:fontFamily="@font/orbitron"/>
+                android:textSize="18sp" />
 
             <ImageView
                 android:id="@+id/chronosWeatherIcon"
@@ -32,14 +32,15 @@
                 android:tint="#FFFFFF"
                 android:layout_marginEnd="4dp"/>
                 
-            <TextView
+            <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true"
                 android:id="@+id/chronosWeatherTemp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
                 android:text="24°C"
                 android:textColor="#FFFFFF"
-                android:fontFamily="@font/orbitron"
+                
                 android:textSize="18sp"/>
         </LinearLayout>
     </LinearLayout>
 </RelativeLayout>
+

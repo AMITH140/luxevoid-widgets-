@@ -17,13 +17,13 @@
     <FrameLayout android:layout_width="1dp" android:layout_height="match_parent" android:background="#40FFFFFF" android:layout_marginLeft="24dp" android:layout_marginRight="24dp" />
 
     <RelativeLayout android:layout_width="0dp" android:layout_weight="1.5" android:layout_height="match_parent">
-        <TextView android:id="@+id/songTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AFTER DARK" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:layout_marginTop="8dp" android:autoSizeTextType="uniform" android:textSize="20sp" android:autoSizeMaxTextSize="24sp" android:autoSizeMinTextSize="6sp"    />
-        <TextView android:id="@+id/songArtist" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/songTitle" android:text="MR. KITTY" android:textColor="#80FFFFFF" android:fontFamily="@font/orbitron" android:layout_marginTop="4dp" android:autoSizeTextType="uniform" android:textSize="10sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="6sp"    />
+        <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/songTitle" android:layout_width="match_parent" android:layout_height="wrap_content" android:text="AFTER DARK" android:textColor="#FFFFFF"  android:layout_marginTop="8dp" android:autoSizeTextType="uniform" android:textSize="20sp" android:autoSizeMaxTextSize="24sp" android:autoSizeMinTextSize="6sp"    />
+        <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/songArtist" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_below="@id/songTitle" android:text="MR. KITTY" android:textColor="#80FFFFFF"  android:layout_marginTop="4dp" android:autoSizeTextType="uniform" android:textSize="10sp" android:autoSizeMaxTextSize="12sp" android:autoSizeMinTextSize="6sp"    />
 
         <ProgressBar android:id="@+id/musicProgress" style="?android:attr/progressBarStyleHorizontal" android:layout_width="match_parent" android:layout_height="4dp" android:layout_above="@id/controls" android:layout_marginBottom="24dp" android:progressDrawable="@drawable/music_progress" android:progress="30" android:max="100"/>
         
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/musicProgress" android:layout_alignParentStart="true" android:text="1:24" android:textColor="#80FFFFFF" android:fontFamily="@font/orbitron" android:textSize="8sp" android:layout_marginTop="4dp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/musicProgress" android:layout_alignParentEnd="true" android:text="4:35" android:textColor="#80FFFFFF" android:fontFamily="@font/orbitron" android:textSize="8sp" android:layout_marginTop="4dp"/>
+        <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/static_text_6" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/musicProgress" android:layout_alignParentStart="true" android:text="1:24" android:textColor="#80FFFFFF"  android:textSize="8sp" android:layout_marginTop="4dp"/>
+        <ImageView android:scaleType="fitCenter" android:adjustViewBounds="true" android:id="@+id/static_text_7" android:layout_width="wrap_content" android:layout_height="wrap_content" android:layout_below="@id/musicProgress" android:layout_alignParentEnd="true" android:text="4:35" android:textColor="#80FFFFFF"  android:textSize="8sp" android:layout_marginTop="4dp"/>
         
         <LinearLayout android:id="@+id/controls" android:layout_width="match_parent" android:layout_height="wrap_content" android:layout_alignParentBottom="true" android:orientation="horizontal" android:gravity="center" android:layout_marginBottom="8dp">
             <ImageView android:id="@+id/btnPrev" android:layout_width="24dp" android:layout_height="24dp" android:src="@drawable/ic_skip_previous" android:tint="#FFFFFF" android:layout_marginRight="24dp"/>
@@ -37,3 +37,5 @@
         </LinearLayout>
     </RelativeLayout>
 </LinearLayout>
+
+

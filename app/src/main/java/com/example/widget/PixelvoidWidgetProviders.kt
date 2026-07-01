@@ -15,29 +15,35 @@ import java.util.Locale
 
 class BatteryWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
-        val batteryStatus: Intent? = IntentFilter(Intent.ACTION_BATTERY_CHANGED).let { ifilter ->
-            context.registerReceiver(null, ifilter)
-        }
+        val batteryStatus: Intent? = try {
+            IntentFilter(Intent.ACTION_BATTERY_CHANGED).let { ifilter ->
+                context.applicationContext.registerReceiver(null, ifilter)
+            }
+        } catch (t: Throwable) { null }
         val status: Int = batteryStatus?.getIntExtra(BatteryManager.EXTRA_STATUS, -1) ?: -1
         val isCharging: Boolean = status == BatteryManager.BATTERY_STATUS_CHARGING || status == BatteryManager.BATTERY_STATUS_FULL
         val level: Int = batteryStatus?.getIntExtra(BatteryManager.EXTRA_LEVEL, -1) ?: -1
         val scale: Int = batteryStatus?.getIntExtra(BatteryManager.EXTRA_SCALE, -1) ?: -1
-        val batteryPct = if (level != -1 && scale != -1) (level * 100 / scale.toFloat()).toInt() else 100
+        val batteryPct = if (level != -1 && scale != -1 && scale != 0) (level * 100 / scale.toFloat()).toInt() else 100
 
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_battery)
             
-            views.setTextViewText(R.id.batteryLevelSmall, "$batteryPct%")
-            views.setTextViewText(R.id.batteryLevelLarge, "$batteryPct%")
+            views.setImageViewBitmap(R.id.batteryLevelSmall, TextToBitmapUtil.getTextBitmap(context, "$batteryPct%", 40f, android.graphics.Color.parseColor("#FFFFFF")))
+            views.setImageViewBitmap(R.id.batteryLevelLarge, TextToBitmapUtil.getTextBitmap(context, "$batteryPct%", 36f, android.graphics.Color.parseColor("#FFFFFF")))
             views.setProgressBar(R.id.batteryProgress, 100, batteryPct, false)
             
-            views.setTextViewText(R.id.batteryStatus, if(isCharging) "CHARGING" else "DISCHARGING")
-            views.setTextViewText(R.id.batteryPower, if(isCharging) "AC POWER" else "ON BATTERY")
+            views.setImageViewBitmap(R.id.batteryStatus, TextToBitmapUtil.getTextBitmap(context, if(isCharging) "CHARGING" else "DISCHARGING", 12f, android.graphics.Color.parseColor("#FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.batteryPower, TextToBitmapUtil.getTextBitmap(context, if(isCharging) "AC POWER" else "ON BATTERY", 12f, android.graphics.Color.parseColor("#FFFFFF"), 0.2f))
             
             val timeRemainingMinutes = if (isCharging) (100 - batteryPct) * 2 else batteryPct * 4
             val hours = timeRemainingMinutes / 60
             val minutes = timeRemainingMinutes % 60
-            views.setTextViewText(R.id.batteryTime, "${hours}H ${minutes}M")
+            views.setImageViewBitmap(R.id.batteryTime, TextToBitmapUtil.getTextBitmap(context, "${hours}H ${minutes}M", 12f, android.graphics.Color.parseColor("#FFFFFF"), 0.2f))
+            
+            views.setImageViewBitmap(R.id.static_text_1, TextToBitmapUtil.getTextBitmap(context, "BATTERY", 10f, android.graphics.Color.parseColor("#FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.static_text_2, TextToBitmapUtil.getTextBitmap(context, "BATTERY STATUS", 10f, android.graphics.Color.parseColor("#FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.static_text_3, TextToBitmapUtil.getTextBitmap(context, "TIME LEFT", 12f, android.graphics.Color.parseColor("#FFFFFF"), 0.2f))
             
             val intent = android.content.Intent(context, com.example.MainActivity::class.java)
             val pendingIntent = android.app.PendingIntent.getActivity(
@@ -55,6 +61,8 @@ class MoonWidgetProvider : AppWidgetProvider() {
     override fun onUpdate(context: Context, appWidgetManager: AppWidgetManager, appWidgetIds: IntArray) {
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_moon)
+            views.setImageViewBitmap(R.id.moonPhase, TextToBitmapUtil.getTextBitmap(context, "WAXING CRESCENT", 14f, android.graphics.Color.parseColor("#FFFFFF"), 0.1f))
+            views.setImageViewBitmap(R.id.moonIllumination, TextToBitmapUtil.getTextBitmap(context, "ILLUMINATION 34%", 10f, android.graphics.Color.parseColor("#80FFFFFF"), 0.2f))
             
             val intent = android.content.Intent(context, com.example.MainActivity::class.java)
             val pendingIntent = android.app.PendingIntent.getActivity(
@@ -84,8 +92,10 @@ class MusicWidgetProvider : AppWidgetProvider() {
             
             for (appWidgetId in appWidgetIds) {
                 val views = RemoteViews(context.packageName, R.layout.widget_music)
-                views.setTextViewText(R.id.songTitle, title)
-                views.setTextViewText(R.id.songArtist, artist)
+                views.setImageViewBitmap(R.id.songTitle, TextToBitmapUtil.getTextBitmap(context, title, 20f, android.graphics.Color.parseColor("#FFFFFF")))
+                views.setImageViewBitmap(R.id.songArtist, TextToBitmapUtil.getTextBitmap(context, artist, 10f, android.graphics.Color.parseColor("#80FFFFFF")))
+                views.setImageViewBitmap(R.id.static_text_6, TextToBitmapUtil.getTextBitmap(context, "1:24", 8f, android.graphics.Color.parseColor("#80FFFFFF")))
+                views.setImageViewBitmap(R.id.static_text_7, TextToBitmapUtil.getTextBitmap(context, "4:35", 8f, android.graphics.Color.parseColor("#80FFFFFF")))
                 
                 val progressPct = if (duration > 0) (progress * 100 / duration).toInt() else 0
                 views.setProgressBar(R.id.musicProgress, 100, progressPct, false)
@@ -106,7 +116,6 @@ class MusicWidgetProvider : AppWidgetProvider() {
         } else if (intent.action == "com.example.MUSIC_CONTROL") {
             val command = intent.getStringExtra("COMMAND")
             val serviceIntent = Intent("com.example.SERVICE_MUSIC_CONTROL").apply {
-                action = "com.example.MUSIC_CONTROL"
                 putExtra("COMMAND", command)
             }
             context.sendBroadcast(serviceIntent)
@@ -132,6 +141,8 @@ class MusicWidgetProvider : AppWidgetProvider() {
             views.setOnClickPendingIntent(R.id.btnPlayPause, getPendingIntent(context, "TOGGLE"))
             views.setOnClickPendingIntent(R.id.btnNext, getPendingIntent(context, "NEXT"))
             views.setOnClickPendingIntent(R.id.btnPrev, getPendingIntent(context, "PREV"))
+            views.setImageViewBitmap(R.id.static_text_6, TextToBitmapUtil.getTextBitmap(context, "1:24", 8f, android.graphics.Color.parseColor("#80FFFFFF")))
+            views.setImageViewBitmap(R.id.static_text_7, TextToBitmapUtil.getTextBitmap(context, "4:35", 8f, android.graphics.Color.parseColor("#80FFFFFF")))
             
             appWidgetManager.updateAppWidget(appWidgetId, views)
         }
@@ -143,6 +154,12 @@ class SunWidgetProvider : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_sun)
             
+            views.setImageViewBitmap(R.id.static_text_11, TextToBitmapUtil.getTextBitmap(context, "SUNRISE & SUNSET", 12f, android.graphics.Color.parseColor("#FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.static_text_12, TextToBitmapUtil.getTextBitmap(context, "SUNRISE", 10f, android.graphics.Color.parseColor("#80FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.sunriseTime, TextToBitmapUtil.getTextBitmap(context, "06:24 AM", 16f, android.graphics.Color.parseColor("#FFFFFF")))
+            views.setImageViewBitmap(R.id.static_text_13, TextToBitmapUtil.getTextBitmap(context, "SUNSET", 10f, android.graphics.Color.parseColor("#80FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.sunsetTime, TextToBitmapUtil.getTextBitmap(context, "07:42 PM", 16f, android.graphics.Color.parseColor("#FFFFFF")))
+
             val intent = android.content.Intent(context, com.example.MainActivity::class.java)
             val pendingIntent = android.app.PendingIntent.getActivity(
                 context, appWidgetId, intent,
@@ -160,6 +177,8 @@ class ClockWidgetProvider : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_clock)
             
+            views.setImageViewBitmap(R.id.static_text_5, TextToBitmapUtil.getTextBitmap(context, "28°", 14f, android.graphics.Color.parseColor("#FFFFFF")))
+
             val intent = android.content.Intent(context, com.example.MainActivity::class.java)
             val pendingIntent = android.app.PendingIntent.getActivity(
                 context, appWidgetId, intent,
@@ -180,12 +199,16 @@ class StatsWidgetProvider : AppWidgetProvider() {
         val usedStorage = totalStorage - availableStorage
         val storagePct = if (totalStorage > 0) (usedStorage * 100 / totalStorage).toInt() else 0
         
-        val activityManager = context.getSystemService(Context.ACTIVITY_SERVICE) as android.app.ActivityManager
+        val activityManager = try {
+            context.applicationContext.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        } catch (t: Throwable) {
+            context.getSystemService(Context.ACTIVITY_SERVICE) as? android.app.ActivityManager
+        }
         val memoryInfo = android.app.ActivityManager.MemoryInfo()
-        activityManager.getMemoryInfo(memoryInfo)
+        activityManager?.getMemoryInfo(memoryInfo)
         
-        val totalRamGb = memoryInfo.totalMem / (1024f * 1024f * 1024f)
-        val availRamGb = memoryInfo.availMem / (1024f * 1024f * 1024f)
+        val totalRamGb = if (activityManager != null) memoryInfo.totalMem / (1024f * 1024f * 1024f) else 0f
+        val availRamGb = if (activityManager != null) memoryInfo.availMem / (1024f * 1024f * 1024f) else 0f
         val usedRamGb = totalRamGb - availRamGb
         val ramPct = if (totalRamGb > 0) (usedRamGb * 100 / totalRamGb).toInt() else 0
         val df = java.text.DecimalFormat("#.0")
@@ -193,10 +216,13 @@ class StatsWidgetProvider : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_stats)
             
-            views.setTextViewText(R.id.storageStats, "${usedStorage}GB / ${totalStorage}GB")
+            views.setImageViewBitmap(R.id.static_text_8, TextToBitmapUtil.getTextBitmap(context, "SYSTEM STATS", 12f, android.graphics.Color.parseColor("#FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.static_text_9, TextToBitmapUtil.getTextBitmap(context, "STORAGE", 10f, android.graphics.Color.parseColor("#80FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.storageStats, TextToBitmapUtil.getTextBitmap(context, "${usedStorage}GB / ${totalStorage}GB", 12f, android.graphics.Color.parseColor("#FFFFFF")))
             views.setProgressBar(R.id.storageProgress, 100, storagePct, false)
             
-            views.setTextViewText(R.id.ramStats, "${df.format(usedRamGb)}GB / ${df.format(totalRamGb)}GB")
+            views.setImageViewBitmap(R.id.static_text_10, TextToBitmapUtil.getTextBitmap(context, "MEMORY", 10f, android.graphics.Color.parseColor("#80FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.ramStats, TextToBitmapUtil.getTextBitmap(context, "${df.format(usedRamGb)}GB / ${df.format(totalRamGb)}GB", 12f, android.graphics.Color.parseColor("#FFFFFF")))
             views.setProgressBar(R.id.ramProgress, 100, ramPct, false)
             
             val intent = android.content.Intent(context, com.example.MainActivity::class.java)
@@ -219,9 +245,10 @@ class ChronosWidgetProvider : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_chronos)
             
+            views.setImageViewBitmap(R.id.static_text_4, TextToBitmapUtil.getTextBitmap(context, "|", 18f, android.graphics.Color.parseColor("#80FFFFFF")))
             val randomIcon = icons.random()
             views.setImageViewResource(R.id.chronosWeatherIcon, randomIcon)
-            views.setTextViewText(R.id.chronosWeatherTemp, "${randomTemp}°C")
+            views.setImageViewBitmap(R.id.chronosWeatherTemp, TextToBitmapUtil.getTextBitmap(context, "${randomTemp}°C", 18f, android.graphics.Color.parseColor("#FFFFFF")))
             
             val intent = android.content.Intent(context, com.example.MainActivity::class.java)
             val pendingIntent = android.app.PendingIntent.getActivity(
@@ -244,11 +271,14 @@ class WeatherWidgetProvider : AppWidgetProvider() {
         for (appWidgetId in appWidgetIds) {
             val views = RemoteViews(context.packageName, R.layout.widget_weather)
             
-            views.setTextViewText(R.id.weatherTemp, "$randomTemp°")
-            views.setTextViewText(R.id.weatherCondition, condition)
-            views.setTextViewText(R.id.weatherFeelsLike, "${randomTemp + 2}°")
-            views.setTextViewText(R.id.weatherHigh, "${randomTemp + 3}°")
-            views.setTextViewText(R.id.weatherLow, "${randomTemp - 4}°")
+            views.setImageViewBitmap(R.id.weatherTemp, TextToBitmapUtil.getTextBitmap(context, "$randomTemp°", 48f, android.graphics.Color.parseColor("#FFFFFF")))
+            views.setImageViewBitmap(R.id.weatherCondition, TextToBitmapUtil.getTextBitmap(context, condition, 14f, android.graphics.Color.parseColor("#FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.static_text_14, TextToBitmapUtil.getTextBitmap(context, "FEELS LIKE", 10f, android.graphics.Color.parseColor("#80FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.weatherFeelsLike, TextToBitmapUtil.getTextBitmap(context, "${randomTemp + 2}°", 16f, android.graphics.Color.parseColor("#FFFFFF")))
+            views.setImageViewBitmap(R.id.static_text_15, TextToBitmapUtil.getTextBitmap(context, "HIGH", 10f, android.graphics.Color.parseColor("#80FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.weatherHigh, TextToBitmapUtil.getTextBitmap(context, "${randomTemp + 3}°", 16f, android.graphics.Color.parseColor("#FFFFFF")))
+            views.setImageViewBitmap(R.id.static_text_16, TextToBitmapUtil.getTextBitmap(context, "LOW", 10f, android.graphics.Color.parseColor("#80FFFFFF"), 0.2f))
+            views.setImageViewBitmap(R.id.weatherLow, TextToBitmapUtil.getTextBitmap(context, "${randomTemp - 4}°", 16f, android.graphics.Color.parseColor("#FFFFFF")))
             
             val intent = android.content.Intent(context, com.example.MainActivity::class.java)
             val pendingIntent = android.app.PendingIntent.getActivity(

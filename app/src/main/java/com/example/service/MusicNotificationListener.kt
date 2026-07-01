@@ -106,9 +106,15 @@ class MusicNotificationListener : NotificationListenerService() {
             addAction(Intent.ACTION_TIME_TICK)
             addAction(Intent.ACTION_SCREEN_ON)
         }
-        registerReceiver(systemReceiver, sysFilter)
+        androidx.core.content.ContextCompat.registerReceiver(
+            this,
+            systemReceiver,
+            sysFilter,
+            androidx.core.content.ContextCompat.RECEIVER_EXPORTED
+        )
 
-        val mediaSessionManager = getSystemService(Context.MEDIA_SESSION_SERVICE) as MediaSessionManager
+        val mediaSessionManager = getSystemService(Context.MEDIA_SESSION_SERVICE) as? MediaSessionManager
+        if (mediaSessionManager == null) return
         val componentName = ComponentName(this, MusicNotificationListener::class.java)
         
         try {
