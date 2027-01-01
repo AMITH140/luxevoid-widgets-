@@ -56,7 +56,7 @@ fun AboutScreen(
                 .padding(24.dp)
         ) {
             Text("LUXE VOID", color = Color.White, fontSize = 24.sp, fontWeight = FontWeight.Bold)
-            Text("WIDGET PACK V1.0.4", color = Color(0x99FFFFFF), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
+            Text("WIDGET PACK V1.1.0", color = Color(0x99FFFFFF), fontSize = 12.sp, modifier = Modifier.padding(top = 4.dp))
             Spacer(modifier = Modifier.height(32.dp))
             GalleryItem("Request New Widget", "Have an idea for a stealthy new widget? Let us know.")
         }

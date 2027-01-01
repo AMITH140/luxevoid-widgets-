@@ -65,36 +65,14 @@ fun GalleryScreen(
             Spacer(modifier = Modifier.height(24.dp))
             
             val widgets = listOf(
-                "Digital Neon Clock" to "large 96sp time, glass background, resizable.",
-                "Analog-Digital Hybrid Clock" to "analog dial with digital overlay, neon hands.",
-                "World Clock Cluster" to "2-4 clocks showing different time zones, each in its own glass panel.",
-                "Battery Gauge" to "circular progress, neon-white percentage, smooth pulse on charging.",
-                "Battery Health Tracker" to "shows current capacity vs design capacity.",
-                "Weather Overview" to "current temp, icon, and high/low, glass background.",
-                "Sunrise / Sunset Timeline" to "animated sun arc across the glass panel.",
-                "Air Quality Index" to "AQI number with color-coded background (green-white).",
-                "Quick Look Calendar" to "month view with today highlighted, minimal dates.",
-                "Event Countdown" to "days-hours-minutes to next calendar event.",
-                "Music Player" to "play/pause/next buttons, album art placeholder, neon progress bar.",
-                "Podcast Player" to "episode title, progress, animated waveform.",
-                "Media Volume Slider" to "vertical slider with neon thumb.",
-                "News Ticker" to "scrolling headlines in neon white.",
-                "Todo List" to "top-3 tasks with checkbox icons.",
-                "Fitness Steps Counter" to "step count with animated step icon.",
-                "Heart Rate Monitor" to "realtime BPM gauge with pulsing animation.",
-                "Sleep Tracker" to "hours slept, deep/light percentages.",
-                "Screen Time Summary" to "daily usage bar chart, neon accents.",
-                "Network Speed" to "download/upload speed meters.",
-                "Wi-Fi Signal Strength" to "bar graph with neon glow.",
-                "Storage Usage" to "used/available with circular progress.",
-                "Crypto Price Ticker" to "top 3 coins, price change arrows.",
-                "Stock Market Widget" to "index value, daily change.",
-                "Daily Horoscope" to "zodiac icon, one-line summary.",
-                "AI Assistant Quick Reply" to "microphone icon with animated wave.",
-                "Smart Home Control" to "toggle icons for lights, thermostat.",
-                "Location Weather Card" to "current city, temperature, weather icon.",
-                "Calendar Events List" to "next 3 events with time stamps.",
-                "Quote of the Day" to "decorative typography on glass panel."
+                "Chronos Clock" to "Live time, weekday, date, and temperature.",
+                "Chronos Widget" to "Seconds clock with date and current conditions.",
+                "Battery Status" to "Percentage, charging state, and estimated time remaining.",
+                "Weather Widget" to "Current temperature, conditions, feels-like, high, and low.",
+                "Sunrise & Sunset" to "Local sunrise and sunset times.",
+                "Moon Phase" to "Current phase name and illumination.",
+                "Music Player" to "Now playing title, artist, progress, and transport controls.",
+                "Stats Widget" to "Storage and memory usage."
             )
             
             widgets.forEach { (title, desc) ->

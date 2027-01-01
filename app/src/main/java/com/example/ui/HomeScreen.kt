@@ -191,7 +191,7 @@ fun WidgetXmlPreview(layoutResId: Int, modifier: Modifier = Modifier) {
         }
         val filter = android.content.IntentFilter().apply {
             addAction(android.content.Intent.ACTION_BATTERY_CHANGED)
-            addAction("com.example.UPDATE_MUSIC_WIDGET")
+            addAction(com.example.widget.MusicWidgetState.ACTION_UPDATE)
             addAction(android.content.Intent.ACTION_TIME_TICK)
         }
         androidx.core.content.ContextCompat.registerReceiver(
@@ -275,83 +275,71 @@ fun WidgetXmlPreview(layoutResId: Int, modifier: Modifier = Modifier) {
 
 fun updatePreviewData(context: android.content.Context, layoutResId: Int, view: android.view.View) {
     try {
-        if (layoutResId == com.example.R.layout.widget_battery) {
-            val batteryStatus = context.registerReceiver(null, android.content.IntentFilter(android.content.Intent.ACTION_BATTERY_CHANGED))
-            val status = batteryStatus?.getIntExtra(android.os.BatteryManager.EXTRA_STATUS, -1) ?: -1
-            val isCharging = status == android.os.BatteryManager.BATTERY_STATUS_CHARGING || status == android.os.BatteryManager.BATTERY_STATUS_FULL
-            val level = batteryStatus?.getIntExtra(android.os.BatteryManager.EXTRA_LEVEL, -1) ?: -1
-            val scale = batteryStatus?.getIntExtra(android.os.BatteryManager.EXTRA_SCALE, -1) ?: -1
-            val batteryPct = if (level != -1 && scale != -1) (level * 100 / scale.toFloat()).toInt() else 100
-            
-            view.findViewById<android.widget.TextView>(com.example.R.id.batteryLevelSmall)?.text = "${batteryPct}%"
-            view.findViewById<android.widget.TextView>(com.example.R.id.batteryLevelLarge)?.text = "${batteryPct}%"
-            view.findViewById<android.widget.ProgressBar>(com.example.R.id.batteryProgress)?.progress = batteryPct
-            
-            view.findViewById<android.widget.TextView>(com.example.R.id.batteryStatus)?.text = if(isCharging) "CHARGING" else "DISCHARGING"
-            view.findViewById<android.widget.TextView>(com.example.R.id.batteryPower)?.text = if(isCharging) "AC POWER" else "ON BATTERY"
-            
-            val timeRemainingMinutes = if (isCharging) (100 - batteryPct) * 2 else batteryPct * 4
-            val hours = timeRemainingMinutes / 60
-            val minutes = timeRemainingMinutes % 60
-            view.findViewById<android.widget.TextView>(com.example.R.id.batteryTime)?.text = "${hours}H ${minutes}M"
-        } else if (layoutResId == com.example.R.layout.widget_music) {
-            // Find active session
-            val mediaSessionManager = context.getSystemService(android.content.Context.MEDIA_SESSION_SERVICE) as android.media.session.MediaSessionManager
-            try {
-                val componentName = android.content.ComponentName(context, com.example.service.MusicNotificationListener::class.java)
-                val controllers = mediaSessionManager.getActiveSessions(componentName)
-                val controller = controllers.firstOrNull()
-                if (controller != null) {
-                    val metadata = controller.metadata
-                    val state = controller.playbackState
-                    val title = metadata?.getString(android.media.MediaMetadata.METADATA_KEY_TITLE) ?: "NO MEDIA"
-                    val artist = metadata?.getString(android.media.MediaMetadata.METADATA_KEY_ARTIST) ?: "--"
-                    val progress = state?.position ?: 0L
-                    val duration = metadata?.getLong(android.media.MediaMetadata.METADATA_KEY_DURATION) ?: 100L
-                    val isPlaying = state?.state == android.media.session.PlaybackState.STATE_PLAYING
-                    
-                    view.findViewById<android.widget.TextView>(com.example.R.id.songTitle)?.text = title
-                    view.findViewById<android.widget.TextView>(com.example.R.id.songArtist)?.text = artist
-                    
-                    val progressPct = if (duration > 0) (progress * 100 / duration).toInt() else 0
-                    view.findViewById<android.widget.ProgressBar>(com.example.R.id.musicProgress)?.progress = progressPct
-                    
-                    if (isPlaying) {
-                        view.findViewById<android.widget.ImageView>(com.example.R.id.playPauseIcon)?.setImageResource(com.example.R.drawable.ic_pause)
-                    } else {
-                        view.findViewById<android.widget.ImageView>(com.example.R.id.playPauseIcon)?.setImageResource(com.example.R.drawable.ic_play)
-                    }
-                }
-            } catch (e: Exception) {
-                e.printStackTrace()
+        when (layoutResId) {
+            com.example.R.layout.widget_battery -> {
+                val snapshot = com.example.widget.BatteryStats.read(context)
+                view.findViewById<android.widget.TextView>(com.example.R.id.batteryLevelSmall)?.text = "${snapshot.percent}%"
+                view.findViewById<android.widget.TextView>(com.example.R.id.batteryLevelLarge)?.text = "${snapshot.percent}%"
+                view.findViewById<android.widget.ProgressBar>(com.example.R.id.batteryProgress)?.progress = snapshot.percent
+                view.findViewById<android.widget.TextView>(com.example.R.id.batteryStatus)?.text = snapshot.statusLabel
+                view.findViewById<android.widget.TextView>(com.example.R.id.batteryPower)?.text = snapshot.powerLabel
+                view.findViewById<android.widget.TextView>(com.example.R.id.batteryTime)?.text = snapshot.remainingLabel
             }
-        } else if (layoutResId == com.example.R.layout.widget_stats) {
-            try {
-                val stat = android.os.StatFs(android.os.Environment.getDataDirectory().path)
-                val totalStorage = stat.totalBytes / (1024 * 1024 * 1024)
-                val availableStorage = stat.availableBytes / (1024 * 1024 * 1024)
-                val usedStorage = totalStorage - availableStorage
-                val storagePct = if (totalStorage > 0) (usedStorage * 100 / totalStorage).toInt() else 0
-                
-                view.findViewById<android.widget.TextView>(com.example.R.id.storageStats)?.text = "${usedStorage}GB / ${totalStorage}GB"
-                view.findViewById<android.widget.ProgressBar>(com.example.R.id.storageProgress)?.progress = storagePct
-                
-                val activityManager = context.getSystemService(android.content.Context.ACTIVITY_SERVICE) as android.app.ActivityManager
-                val memoryInfo = android.app.ActivityManager.MemoryInfo()
-                activityManager.getMemoryInfo(memoryInfo)
-                
-                val totalRamGb = memoryInfo.totalMem / (1024f * 1024f * 1024f)
-                val availRamGb = memoryInfo.availMem / (1024f * 1024f * 1024f)
-                val usedRamGb = totalRamGb - availRamGb
-                val ramPct = if (totalRamGb > 0) (usedRamGb * 100 / totalRamGb).toInt() else 0
-                
-                val df = java.text.DecimalFormat("#.0")
-                view.findViewById<android.widget.TextView>(com.example.R.id.ramStats)?.text = "${df.format(usedRamGb)}GB / ${df.format(totalRamGb)}GB"
-                view.findViewById<android.widget.ProgressBar>(com.example.R.id.ramProgress)?.progress = ramPct
-            } catch (e: Exception) { e.printStackTrace() }
+            com.example.R.layout.widget_music -> {
+                val snapshot = com.example.widget.MusicWidgetState.load(context)
+                view.findViewById<android.widget.TextView>(com.example.R.id.songTitle)?.text = snapshot.title
+                view.findViewById<android.widget.TextView>(com.example.R.id.songArtist)?.text = snapshot.artist
+                view.findViewById<android.widget.ProgressBar>(com.example.R.id.musicProgress)?.progress = snapshot.progressPercent
+                view.findViewById<android.widget.ImageView>(com.example.R.id.playPauseIcon)?.setImageResource(snapshot.playIcon)
+                view.findViewById<android.widget.TextView>(com.example.R.id.musicElapsed)?.text =
+                    com.example.widget.MusicWidgetState.formatTime(snapshot.progressMs)
+                view.findViewById<android.widget.TextView>(com.example.R.id.musicDuration)?.text =
+                    com.example.widget.MusicWidgetState.formatTime(snapshot.durationMs)
+            }
+            com.example.R.layout.widget_stats -> {
+                val storage = com.example.widget.DeviceStats.storage()
+                val memory = com.example.widget.DeviceStats.memory(context)
+                view.findViewById<android.widget.TextView>(com.example.R.id.storageStats)?.text =
+                    com.example.widget.DeviceStats.formatStorage(storage)
+                view.findViewById<android.widget.ProgressBar>(com.example.R.id.storageProgress)?.progress = storage.percent
+                view.findViewById<android.widget.TextView>(com.example.R.id.ramStats)?.text =
+                    com.example.widget.DeviceStats.formatMemory(memory)
+                view.findViewById<android.widget.ProgressBar>(com.example.R.id.ramProgress)?.progress = memory.percent
+            }
+            com.example.R.layout.widget_moon -> {
+                val moon = com.example.widget.MoonPhase.snapshot()
+                view.findViewById<android.widget.TextView>(com.example.R.id.moonPhase)?.text = moon.phaseName
+                view.findViewById<android.widget.TextView>(com.example.R.id.moonIllumination)?.text =
+                    "ILLUMINATION ${moon.illuminationPercent}%"
+            }
+            com.example.R.layout.widget_sun -> {
+                val point = com.example.widget.LocationResolver.resolve(context)
+                val sun = com.example.widget.SunTimes.snapshot(point.latitude, point.longitude)
+                view.findViewById<android.widget.TextView>(com.example.R.id.sunriseTime)?.text = sun.sunriseLabel
+                view.findViewById<android.widget.TextView>(com.example.R.id.sunsetTime)?.text = sun.sunsetLabel
+            }
+            com.example.R.layout.widget_weather -> {
+                val weather = com.example.widget.WeatherRepository.cached(context)
+                view.findViewById<android.widget.TextView>(com.example.R.id.weatherTemp)?.text = weather.temperatureLabel
+                view.findViewById<android.widget.TextView>(com.example.R.id.weatherCondition)?.text = weather.condition
+                view.findViewById<android.widget.TextView>(com.example.R.id.weatherFeelsLike)?.text = weather.feelsLikeLabel
+                view.findViewById<android.widget.TextView>(com.example.R.id.weatherHigh)?.text = weather.highLabel
+                view.findViewById<android.widget.TextView>(com.example.R.id.weatherLow)?.text = weather.lowLabel
+                view.findViewById<android.widget.ImageView>(com.example.R.id.weatherIcon)?.setImageResource(weather.iconRes)
+            }
+            com.example.R.layout.widget_clock -> {
+                val weather = com.example.widget.WeatherRepository.cached(context)
+                view.findViewById<android.widget.TextView>(com.example.R.id.clockWeatherTemp)?.text = weather.temperatureLabel
+                view.findViewById<android.widget.ImageView>(com.example.R.id.clockWeatherIcon)?.setImageResource(weather.iconRes)
+            }
+            com.example.R.layout.widget_chronos -> {
+                val weather = com.example.widget.WeatherRepository.cached(context)
+                view.findViewById<android.widget.TextView>(com.example.R.id.chronosWeatherTemp)?.text = weather.chronosTempLabel
+                view.findViewById<android.widget.ImageView>(com.example.R.id.chronosWeatherIcon)?.setImageResource(weather.iconRes)
+            }
         }
-    } catch (e: Exception) {
-        e.printStackTrace()
+    } catch (_: Exception) {
+        // Preview binding should never crash the home screen.
     }
 }
 

@@ -1,21 +1,17 @@
-# Add project specific ProGuard rules here.
-# You can control the set of applied configuration files using the
-# proguardFiles setting in build.gradle.
-#
-# For more details, see
-#   http://developer.android.com/guide/developing/tools/proguard.html
+# Keep widget providers, update receivers, and the notification listener so R8
+# cannot strip the components the launcher and system bind to.
+-keep class * extends android.appwidget.AppWidgetProvider { *; }
+-keep class * extends android.content.BroadcastReceiver { *; }
+-keep class * extends android.service.notification.NotificationListenerService { *; }
+-keep class * extends androidx.work.Worker { *; }
+-keep class * extends androidx.work.CoroutineWorker { *; }
+-keep class com.example.widget.** { *; }
+-keep class com.example.service.** { *; }
+-keep class com.example.LuxeWidgetsApp { *; }
 
-# If your project uses WebView with JS, uncomment the following
-# and specify the fully qualified class name to the JavaScript interface
-# class:
-#-keepclassmembers class fqcn.of.javascript.interface.for.webview {
-#   public *;
-#}
+-keepclassmembers class * extends android.appwidget.AppWidgetProvider {
+    public <init>();
+}
 
-# Uncomment this to preserve the line number information for
-# debugging stack traces.
-#-keepattributes SourceFile,LineNumberTable
-
-# If you keep the line number information, uncomment this to
-# hide the original source file name.
-#-renamesourcefileattribute SourceFile
+-dontwarn okhttp3.**
+-dontwarn okio.**

@@ -5,41 +5,66 @@
     android:layout_height="match_parent"
     android:background="@drawable/widget_glass_background"
     android:padding="16dp">
-    
-    <LinearLayout android:layout_width="match_parent" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center">
-        <TextClock android:id="@+id/chronosClock" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="hh:mm:ss" android:format24Hour="HH:mm:ss" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="56sp" android:layout_marginBottom="8dp"/>
-        
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:gravity="center"
+        android:orientation="vertical">
+
+        <TextClock
+            android:id="@+id/chronosClock"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginBottom="8dp"
+            android:fontFamily="sans-serif-medium"
+            android:format12Hour="hh:mm:ss"
+            android:format24Hour="HH:mm:ss"
+            android:textColor="#FFFFFF"
+            android:textSize="40sp" />
+
         <LinearLayout
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:orientation="horizontal"
-            android:gravity="center_vertical">
-            
-            <TextClock android:id="@+id/chronosDate" android:layout_width="wrap_content" android:layout_height="wrap_content" android:format12Hour="EEEE, MMM dd" android:format24Hour="EEEE, MMM dd" android:textColor="#FFFFFF" android:fontFamily="@font/orbitron" android:textSize="18sp" android:letterSpacing="0.1"/>
-            
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextClock
+                android:id="@+id/chronosDate"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
+                android:format12Hour="EEEE, MMM dd"
+                android:format24Hour="EEEE, MMM dd"
+                android:letterSpacing="0.08"
+                android:textColor="#FFFFFF"
+                android:textSize="14sp" />
+
             <TextView
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:fontFamily="sans-serif"
                 android:text=" • "
                 android:textColor="#80FFFFFF"
-                android:textSize="18sp" android:fontFamily="@font/orbitron"/>
+                android:textSize="14sp" />
 
             <ImageView
                 android:id="@+id/chronosWeatherIcon"
                 android:layout_width="18dp"
                 android:layout_height="18dp"
+                android:layout_marginEnd="4dp"
+                android:contentDescription="@null"
                 android:src="@drawable/ic_cloud"
-                android:tint="#FFFFFF"
-                android:layout_marginEnd="4dp"/>
-                
+                android:tint="#FFFFFF" />
+
             <TextView
                 android:id="@+id/chronosWeatherTemp"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
-                android:text="24°C"
+                android:fontFamily="sans-serif"
+                android:text="--°C"
                 android:textColor="#FFFFFF"
-                android:fontFamily="@font/orbitron"
-                android:textSize="18sp"/>
+                android:textSize="14sp" />
         </LinearLayout>
     </LinearLayout>
 </RelativeLayout>

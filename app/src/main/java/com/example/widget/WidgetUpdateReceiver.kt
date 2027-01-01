@@ -1,0 +1,30 @@
+package com.example.widget
+
+import android.content.BroadcastReceiver
+import android.content.Context
+import android.content.Intent
+
+class WidgetUpdateReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent?) {
+        val action = intent?.action ?: return
+        when (action) {
+            Intent.ACTION_BOOT_COMPLETED,
+            Intent.ACTION_LOCKED_BOOT_COMPLETED,
+            Intent.ACTION_MY_PACKAGE_REPLACED,
+            Intent.ACTION_TIME_CHANGED,
+            Intent.ACTION_TIMEZONE_CHANGED -> {
+                WidgetScheduler.ensureScheduled(context)
+                WidgetScheduler.refreshAll(context)
+            }
+        }
+    }
+}
+
+class WidgetTickReceiver : BroadcastReceiver() {
+    override fun onReceive(context: Context, intent: Intent?) {
+        if (intent?.action == WidgetScheduler.ACTION_TICK) {
+            WidgetScheduler.ensureScheduled(context)
+            WidgetScheduler.refreshAll(context)
+        }
+    }
+}

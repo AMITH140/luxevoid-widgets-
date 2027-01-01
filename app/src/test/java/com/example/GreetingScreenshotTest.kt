@@ -1,28 +1,34 @@
 package com.example
 
-import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onRoot
-import com.example.ui.theme.MyApplicationTheme
-import com.github.takahirom.roborazzi.RobolectricDeviceQualifiers
-import com.github.takahirom.roborazzi.captureRoboImage
-import org.junit.Rule
+import android.view.LayoutInflater
+import androidx.test.core.app.ApplicationProvider
+import org.junit.Assert.assertNotNull
 import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 import org.robolectric.annotation.Config
-import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
-@GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(qualifiers = RobolectricDeviceQualifiers.Pixel8, sdk = [36])
+@Config(sdk = [34])
 class GreetingScreenshotTest {
 
-  @get:Rule val composeTestRule = createComposeRule()
-
-  @Test
-  fun greeting_screenshot() {
-    composeTestRule.setContent { MyApplicationTheme { Greeting("Robolectric") } }
-
-    composeTestRule.onRoot().captureRoboImage(filePath = "src/test/screenshots/greeting.png")
-  }
+    @Test
+    fun widgetLayoutsInflate() {
+        val context = ApplicationProvider.getApplicationContext<android.content.Context>()
+        val inflater = LayoutInflater.from(context)
+        val layouts = listOf(
+            R.layout.widget_battery,
+            R.layout.widget_clock,
+            R.layout.widget_moon,
+            R.layout.widget_music,
+            R.layout.widget_stats,
+            R.layout.widget_sun,
+            R.layout.widget_weather,
+            R.layout.widget_chronos
+        )
+        layouts.forEach { layoutId ->
+            val view = inflater.inflate(layoutId, null)
+            assertNotNull(view.findViewById(R.id.widget_root))
+        }
+    }
 }

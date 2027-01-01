@@ -4,27 +4,148 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:background="@drawable/widget_glass_background"
-    android:orientation="horizontal"
-    android:padding="24dp"
+    android:baselineAligned="false"
     android:gravity="center_vertical"
-    android:baselineAligned="false">
-    <RelativeLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent">
-        <ImageView android:layout_width="96dp" android:layout_height="96dp" android:layout_centerInParent="true" android:src="@drawable/ic_cloud" android:tint="#FFFFFF" />
+    android:orientation="horizontal"
+    android:padding="16dp">
+
+    <RelativeLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1">
+
+        <ImageView
+            android:id="@+id/weatherIcon"
+            android:layout_width="72dp"
+            android:layout_height="72dp"
+            android:layout_centerInParent="true"
+            android:contentDescription="@null"
+            android:src="@drawable/ic_cloud"
+            android:tint="#FFFFFF" />
     </RelativeLayout>
-    <FrameLayout android:layout_width="1dp" android:layout_height="match_parent" android:background="#40FFFFFF" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" />
-    <LinearLayout android:layout_width="0dp" android:layout_weight="1.2" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical">
-        <TextView android:id="@+id/weatherTemp" android:layout_width="match_parent" android:layout_height="0dp" android:layout_weight="1" android:gravity="bottom" android:text="28°" android:textColor="#FFFFFF"  android:fontFamily="@font/orbitron"     android:autoSizeTextType="uniform" android:textSize="48sp" android:autoSizeMaxTextSize="96sp" android:autoSizeMinTextSize="10sp" />
-        <TextView android:id="@+id/weatherCondition" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="PARTLY CLOUDY" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textSize="14sp" android:textColor="#FFFFFF" android:letterSpacing="0.2" android:layout_marginTop="8dp"/>
+
+    <FrameLayout
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:background="#40FFFFFF" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1.2"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/weatherTemp"
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1"
+            android:autoSizeMaxTextSize="56sp"
+            android:autoSizeMinTextSize="16sp"
+            android:autoSizeTextType="uniform"
+            android:fontFamily="sans-serif-medium"
+            android:gravity="bottom"
+            android:text="--°"
+            android:textColor="#FFFFFF" />
+
+        <TextView
+            android:id="@+id/weatherCondition"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:ellipsize="end"
+            android:fontFamily="sans-serif"
+            android:letterSpacing="0.08"
+            android:maxLines="1"
+            android:text="UPDATING"
+            android:textColor="#FFFFFF"
+            android:textSize="13sp" />
     </LinearLayout>
-    <FrameLayout android:layout_width="1dp" android:layout_height="match_parent" android:background="#40FFFFFF" android:layout_marginLeft="16dp" android:layout_marginRight="16dp" />
-    <LinearLayout android:layout_width="0dp" android:layout_weight="1" android:layout_height="match_parent" android:orientation="vertical" android:gravity="center_vertical">
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="FEELS LIKE" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textSize="10sp" android:textColor="#80FFFFFF" android:letterSpacing="0.2"/>
-        <TextView android:id="@+id/weatherFeelsLike" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="30°" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textSize="16sp" android:textColor="#FFFFFF" android:layout_marginTop="4dp"/>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="#40FFFFFF" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="HIGH" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textSize="10sp" android:textColor="#80FFFFFF" android:letterSpacing="0.2"/>
-        <TextView android:id="@+id/weatherHigh" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="31°" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textSize="16sp" android:textColor="#FFFFFF" android:layout_marginTop="4dp"/>
-        <FrameLayout android:layout_width="match_parent" android:layout_height="1dp" android:background="#40FFFFFF" android:layout_marginTop="8dp" android:layout_marginBottom="8dp"/>
-        <TextView android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="LOW" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textSize="10sp" android:textColor="#80FFFFFF" android:letterSpacing="0.2"/>
-        <TextView android:id="@+id/weatherLow" android:layout_width="wrap_content" android:layout_height="wrap_content" android:text="24°" android:fontFamily="@font/orbitron"  android:maxLines="1" android:ellipsize="none"  android:textSize="16sp" android:textColor="#FFFFFF" android:layout_marginTop="4dp"/>
+
+    <FrameLayout
+        android:layout_width="1dp"
+        android:layout_height="match_parent"
+        android:layout_marginLeft="12dp"
+        android:layout_marginRight="12dp"
+        android:background="#40FFFFFF" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="match_parent"
+        android:layout_weight="1"
+        android:gravity="center_vertical"
+        android:orientation="vertical">
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif"
+            android:letterSpacing="0.08"
+            android:text="FEELS LIKE"
+            android:textColor="#80FFFFFF"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/weatherFeelsLike"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif"
+            android:text="--°"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="#40FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif"
+            android:text="HIGH"
+            android:textColor="#80FFFFFF"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/weatherHigh"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif"
+            android:text="--°"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="1dp"
+            android:layout_marginTop="8dp"
+            android:layout_marginBottom="8dp"
+            android:background="#40FFFFFF" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:fontFamily="sans-serif"
+            android:text="LOW"
+            android:textColor="#80FFFFFF"
+            android:textSize="10sp" />
+
+        <TextView
+            android:id="@+id/weatherLow"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:fontFamily="sans-serif"
+            android:text="--°"
+            android:textColor="#FFFFFF"
+            android:textSize="16sp" />
     </LinearLayout>
 </LinearLayout>
