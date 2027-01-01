@@ -8,7 +8,7 @@ import org.junit.runner.RunWith
 import org.robolectric.annotation.Config
 
 @RunWith(AndroidJUnit4::class)
-@Config(instrumentedPackages = ["androidx.loader.content"])
+@Config(sdk = [34], instrumentedPackages = ["androidx.loader.content"])
 class MainActivityLaunchTest {
 
     @get:Rule

@@ -1,5 +1,6 @@
 <resources>
-    <string name="app_name">Luxe Void Widgets</string>
+    <string name="app_name">Luxe Widgets</string>
+    <string name="music_listener_label">Luxe Widgets Music Listener</string>
     <string name="widget_name_battery">Battery Status</string>
     <string name="widget_name_moon">Moon Phase</string>
     <string name="widget_name_music">Music Player</string>
@@ -8,4 +9,12 @@
     <string name="widget_name_weather">Weather Widget</string>
     <string name="widget_name_stats">Stats Widget</string>
     <string name="widget_name_chronos">Chronos Widget</string>
+    <string name="widget_desc_battery">Shows battery percentage, charging state, and estimated time remaining.</string>
+    <string name="widget_desc_moon">Shows the current moon phase and illumination.</string>
+    <string name="widget_desc_music">Shows now playing media and playback controls.</string>
+    <string name="widget_desc_sun">Shows local sunrise and sunset times.</string>
+    <string name="widget_desc_clock">Shows the current time, date, and temperature.</string>
+    <string name="widget_desc_weather">Shows current temperature, conditions, and daily high and low.</string>
+    <string name="widget_desc_stats">Shows storage and memory usage.</string>
+    <string name="widget_desc_chronos">Shows a live clock, date, and temperature.</string>
 </resources>

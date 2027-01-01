@@ -1,27 +1,38 @@
-# Pixelvoid Widgets
+# Luxe Widgets: Aesthetic Home
 
-A premium, glass-morphic widget pack built as an extension to the Pixelvoid aesthetic.
+Aesthetic home-screen widgets companion to the LuxeVoid icon pack.
 
-## Available Widgets
+Package: `com.avero.luxewidgets`
 
-- **Chronos Analog:** Minimalist, high-precision chronometer widget. Features refractive glass layers and deep obsidian contrast.
-- **System Core:** Live CPU/System monitor widget.
-- **Atmosphere:** Refractive glass weather module.
+## Widgets
 
-## Installation & Customization
+- Chronos Clock
+- Chronos Widget
+- Battery Status
+- Weather Widget
+- Sunrise & Sunset
+- Moon Phase
+- Music Player
+- Stats Widget
 
-1. Long-press on your Android home screen and select "Widgets".
-2. Scroll to **Pixelvoid Widgets**.
-3. Drag your desired widget (Chronos, Core, or Atmosphere) onto the home screen.
-4. **Resize:** The widgets use scalable Jetpack-based Android XML layouts with refractive glass shapes (rounded rectangles, 12dp, metallic inner shadow). You can resize them both horizontally and vertically, and the background will properly scale!
+## Add a widget
 
-### Design System Notes
+1. Long-press the home screen and open **Widgets**.
+2. Find **Luxe Widgets**.
+3. Drag a widget onto the home screen and resize it as needed.
 
-Instead of utilizing heavy 9-patch `.9.png` bitmaps which inflate APK size and can look blurry on ultra-high density displays, this app replicates the Glass-morphic effect using native `<shape>` drawables. 
+Music controls need notification access. Weather and sunrise use coarse location when granted, otherwise the device time zone.
 
-This creates a lightweight (sub-1MB footprint) pixel-perfect widget that seamlessly responds to resizing while adhering strictly to the `design_tokens.md` specifications.
+## Build
 
-- Backgrounds: 80% opacity black `#CC000000`
-- Primary Text: 100% white `#FFFFFFFF`
-- Accents: 50% white `#80FFFFFF`
-- Strokes: 15% white `#26FFFFFF`
+```bash
+./gradlew assembleDebug bundleRelease
+```
+
+Release signing is optional and reads `KEYSTORE_PATH`, `STORE_PASSWORD`, `KEY_ALIAS`, and `KEY_PASSWORD`. If those are unset, the release bundle is signed with the debug keystore so local builds still succeed. Do not commit a keystore or passwords.
+
+## Tests
+
+```bash
+./gradlew testDebugUnitTest lintDebug
+```
